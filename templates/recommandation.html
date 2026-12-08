@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}AIRPRO MAROC — Recommandation IA{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="two-col">
+    <section class="card">
+      <h2 style="margin-top:0;color:var(--navy);" data-i18n="rec_profile_title">Votre profil</h2>
+      <form id="recForm">
+        <div class="form-field">
+          <label for="secteur">Secteur d'activité</label>
+          <select id="secteur" class="form-control">
+            {% for s in options.secteurs %}
+            <option value="{{ s }}" {% if s == "Atelier mécanique" %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="utilisation">Usage souhaité</label>
+          <select id="utilisation" class="form-control">
+            {% for u in options.utilisations %}
+            <option value="{{ u }}" {% if u == "Outils pneumatiques" %}selected{% endif %}>{{ u }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="environnement">Environnement</label>
+            <select id="environnement" class="form-control">
+              {% for e in options.environnements %}
+              <option value="{{ e }}" {% if e == "Environnement poussiéreux" %}selected{% endif %}>{{ e }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="typePref">Type préféré</label>
+            <select id="typePref" class="form-control">
+              <option value="Indifférent">Indifférent</option>
+              {% for t in options.types %}
+              <option value="{{ t }}" {% if t == "À piston" %}selected{% endif %}>{{ t }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="budget">Budget max (MAD)</label>
+            <input type="number" id="budget" class="form-control" value="20000" min="2000" max="300000" step="500">
+          </div>
+          <div class="form-field">
+            <label for="heures">Heures / jour</label>
+            <input type="number" id="heures" class="form-control" value="6" min="1" max="24">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="debit">Débit min (L/min)</label>
+            <input type="number" id="debit" class="form-control" value="600" min="100" max="9000" step="50">
+          </div>
+          <div class="form-field">
+            <label for="pression">Pression (bar)</label>
+            <input type="number" id="pression" class="form-control" value="10" min="6" max="15">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="puissance">Puissance min souhaitée (kW)</label>
+          <input type="number" id="puissance" class="form-control" value="3.0" min="1" max="60" step="0.5">
+        </div>
+
+        <button type="submit" class="btn btn-orange" style="width:100%;margin-top:8px;" data-i18n="rec_submit">
+          Obtenir ma recommandation
+        </button>
+      </form>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:18px;">
+      <div class="card rec-best-card" id="bestCard">
+        <span class="badge badge-green" data-i18n="rec_best_badge">Meilleure recommandation</span>
+        <div class="rec-hero" style="margin-top:14px;">
+          <div class="rec-thumb" id="bestThumb"></div>
+          <div style="flex:1;">
+            <h2 id="bestName" style="margin:0 0 4px;color:var(--navy);">Chargement...</h2>
+            <div id="bestSpecs" style="color:var(--muted);font-size:0.92rem;margin-bottom:8px;"></div>
+            <div id="bestPrice" class="price-tag" style="font-size:1.5rem;"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:700;">
+            <span data-i18n="rec_conf_label">Score de confiance (Random Forest)</span>
+            <span id="recLatency" style="color:var(--muted);"></span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="confBar" style="width:0%;">0 %</div>
+          </div>
+        </div>
+
+        <p id="bestDesc" style="margin-top:14px;font-size:0.88rem;color:#334155;line-height:1.55;"></p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--navy);" data-i18n="rec_alt_title">Alternatives</h3>
+        <div id="altList"></div>
+        <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+          <a id="genDevisLink" href="/devis" class="btn btn-orange" data-i18n="rec_gen_pdf">Générer le devis PDF</a>
+          <span style="font-size:0.82rem;color:var(--muted);">
+            Précision technologie RF : {{ metrics.type_test_accuracy }} % · Top-3 modèle : {{ metrics.model_top3_accuracy }} %
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function runRecommendation() {
+  const payload = {
+    secteur_activite: document.getElementById("secteur").value,
+    utilisation_souhaitee: document.getElementById("utilisation").value,
+    environnement_utilisation: document.getElementById("environnement").value,
+    type_prefere: document.getElementById("typePref").value,
+    budget_max_mad: Number(document.getElementById("budget").value),
+    heures_utilisation_par_jour: Number(document.getElementById("heures").value),
+    debit_min_souhaite_m3_min: Number(document.getElementById("debit").value) / 1000,
+    pression_souhaitee_bar: Number(document.getElementById("pression").value),
+    puissance_min_souhaitee_kw: Number(document.getElementById("puissance").value),
+  };
+
+  const res = await fetch("/api/recommander", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  const b = data.best;
+
+  document.getElementById("bestThumb").innerHTML = renderCompressorSVG(b.type_compresseur, "sm");
+  document.getElementById("bestName").textContent = `${b.marque} ${b.modele} (${b.type_compresseur})`;
+  document.getElementById("bestSpecs").textContent =
+    `${b.puissance_kw} kW · ${b.pression_max_bar} bar · ${Math.round(b.debit_m3_min * 1000)} L/min · Réservoir ${b.capacite_reservoir_l} L`;
+  document.getElementById("bestPrice").textContent = formatMad(b.prix_vente_mad);
+  document.getElementById("recLatency").textContent = `${data.latency_ms} ms · Type prédit : ${data.predicted_type} (${data.predicted_type_confidence_pct} %)`;
+
+  const bar = document.getElementById("confBar");
+  bar.style.width = `${b.confidence_pct}%`;
+  bar.textContent = `${b.confidence_pct} %`;
+  document.getElementById("bestDesc").textContent = b.description.slice(0, 320) + "...";
+
+  document.getElementById("genDevisLink").href = `/devis?compresseur=${encodeURIComponent(b.id_compresseur)}&profil=${encodeURIComponent(data.id_profil || "")}`;
+
+  document.getElementById("altList").innerHTML = data.alternatives.map(alt => `
+    <div class="alt-row">
+      <div>
+        <strong>${alt.marque} ${alt.modele}</strong>
+        <div style="font-size:0.82rem;color:var(--muted);">${alt.type_compresseur} · ${alt.puissance_kw} kW · ${formatMad(alt.prix_vente_mad)}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <strong>${alt.confidence_pct} %</strong>
+        <a href="/devis?compresseur=${encodeURIComponent(alt.id_compresseur)}" class="btn btn-outline-navy btn-sm">Devis</a>
+      </div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("recForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  runRecommendation();
+});
+
+runRecommendation();
+</script>
+{% endblock %}

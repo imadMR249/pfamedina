@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AIRPRO MAROC — Plateforme Intelligente Compresseurs d'Air{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="{{ url_for('pages.index') }}" class="brand">AIR<span class="pro">PRO</span> MAROC</a>
+      <nav class="nav-links">
+        <a href="{{ url_for('pages.index') }}" class="nav-link {% if active_page == 'accueil' %}active{% endif %}" data-i18n="nav_accueil">Accueil</a>
+        <a href="{{ url_for('pages.catalogue') }}" class="nav-link {% if active_page == 'catalogue' %}active{% endif %}" data-i18n="nav_catalogue">Catalogue</a>
+        <a href="{{ url_for('pages.recommandation') }}" class="nav-link {% if active_page == 'recommandation' %}active{% endif %}" data-i18n="nav_recommandation">Recommandation</a>
+        <a href="{{ url_for('pages.assistant') }}" class="nav-link {% if active_page == 'assistant' %}active{% endif %}" data-i18n="nav_assistant">Assistant IA</a>
+        <a href="{{ url_for('pages.devis') }}" class="nav-link {% if active_page == 'devis' %}active{% endif %}" data-i18n="nav_devis">Devis</a>
+        {% if current_user and current_user.role == 'admin' %}
+        <a href="{{ url_for('pages.dashboard') }}" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" data-i18n="nav_dashboard">Dashboard</a>
+        {% endif %}
+      </nav>
+      <div style="display:flex;align-items:center;gap:12px;">
+        {% if current_user %}
+        <span style="font-size:0.84rem;background:rgba(255,255,255,0.1);padding:5px 11px;border-radius:999px;white-space:nowrap;">
+          {{ current_user.nom_complet }}
+          <strong style="color:var(--orange);margin-inline-start:4px;">{{ 'Admin' if current_user.role == 'admin' else 'Client' }}</strong>
+        </span>
+        <a href="{{ url_for('pages.deconnexion') }}" class="btn btn-outline-white btn-sm" data-i18n="nav_logout">Déconnexion</a>
+        {% else %}
+        <a href="{{ url_for('pages.connexion') }}" class="btn btn-outline-white btn-sm" data-i18n="nav_login">Connexion</a>
+        <a href="{{ url_for('pages.inscription') }}" class="btn btn-orange btn-sm" data-i18n="nav_register">Inscription</a>
+        {% endif %}
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="brand" style="color:#fff;margin-bottom:10px;">AIR<span class="pro">PRO</span> MAROC</div>
+        <p style="font-size:0.88rem;max-width:360px;margin:0;color:rgba(255,255,255,0.72);">
+          Plateforme intelligente de vente, recommandation par Machine Learning et génération automatique de devis pour compresseurs d'air industriels au Maroc.
+        </p>
+      </div>
+      <div>
+        <div class="footer-title">Navigation</div>
+        <div class="footer-links">
+          <a href="{{ url_for('pages.index') }}">Accueil</a>
+          <a href="{{ url_for('pages.catalogue') }}">Catalogue produits</a>
+          <a href="{{ url_for('pages.recommandation') }}">Recommandation IA</a>
+          <a href="{{ url_for('pages.assistant') }}">Assistant AirPro</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Contact &amp; Siège</div>
+        <div class="footer-links" style="color:rgba(255,255,255,0.72);">
+          <span>ZI Sidi Bernoussi, Lot 42, Casablanca</span>
+          <span>Tél : +212 522 35 48 90</span>
+          <span>Email : contact@airpro-maroc.ma</span>
+          <span>ICE : 002948175000048</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AIRPRO MAROC — PFA Génie IA-Data</span>
+      <span>Random Forest · NLP TF-IDF · ReportLab PDF</span>
+    </div>
+  </footer>
+
+  <div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeDetailsModal()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span id="modalBadge" class="badge"></span>
+        <button type="button" class="btn btn-outline-navy btn-sm" onclick="closeDetailsModal()">✕</button>
+      </div>
+      <h2 id="modalTitle" style="margin:6px 0 12px;color:var(--navy);"></h2>
+      <p id="modalDesc" style="white-space:pre-line;font-size:0.93rem;color:#334155;"></p>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--border);">
+        <span id="modalPrice" class="price-tag" style="font-size:1.3rem;"></span>
+        <a id="modalDevisBtn" href="/devis" class="btn btn-orange" data-i18n="btn_demander_devis">Demander devis</a>
+      </div>
+    </div>
+  </div>
+
+  {% if active_page != 'assistant' %}
+  <a href="{{ url_for('pages.assistant') }}" class="fab-chat" data-i18n="fab_chat">Assistant AirPro</a>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}AIRPRO MAROC — Catalogue{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="catalogue-layout">
+    <aside class="card">
+      <h3 style="margin-top:0;color:var(--navy);" data-i18n="cat_filters">Filtres</h3>
+
+      <div class="filter-group">
+        <div class="filter-title" data-i18n="cat_type">Type</div>
+        <label class="check-item"><input type="checkbox" class="f-type" value="À piston" checked> À piston</label>
+        <label class="check-item"><input type="checkbox" class="f-type" value="À vis fixe" checked> À vis fixe</label>
+        <label class="check-item"><input type="checkbox" class="f-type" value="Mobile diesel" checked> Mobile diesel</label>
+        <label class="check-item"><input type="checkbox" class="f-type" value="Sans huile" checked> Sans huile</label>
+        <label class="check-item"><input type="checkbox" class="f-type" value="Pièces détachées" checked> Pièces détachées</label>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title"><span data-i18n="cat_budget">Budget max (MAD)</span> : <strong id="budgetVal">220 000</strong></div>
+        <input type="range" id="budgetRange" min="1000" max="220000" step="1000" value="220000" style="width:100%;">
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);">
+          <span>1 000</span><span>220 000 MAD</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title" data-i18n="cat_power">Puissance</div>
+        <label class="check-item"><input type="checkbox" class="f-power" value="lt5"> &lt; 5 kW</label>
+        <label class="check-item"><input type="checkbox" class="f-power" value="5_15"> 5 – 15 kW</label>
+        <label class="check-item"><input type="checkbox" class="f-power" value="gt15"> &gt; 15 kW</label>
+      </div>
+
+      <button type="button" class="btn btn-orange" style="width:100%;" onclick="loadCatalogue()" data-i18n="cat_apply">Appliquer</button>
+    </aside>
+
+    <section>
+      <div class="catalogue-header">
+        <h2 style="margin:0;color:var(--navy);">
+          <span data-i18n="cat_title">Catalogue</span> · <span id="catCount">0 produits</span>
+        </h2>
+        <input type="search" id="searchInput" class="search-input" data-i18n-ph="cat_search_ph" placeholder="Rechercher un produit..." oninput="loadCatalogue()">
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const budgetRange = document.getElementById("budgetRange");
+const budgetVal = document.getElementById("budgetVal");
+budgetRange.addEventListener("input", () => {
+  budgetVal.textContent = Number(budgetRange.value).toLocaleString("fr-FR");
+});
+
+let allItemsCache = [];
+
+async function loadCatalogue() {
+  const params = new URLSearchParams();
+  document.querySelectorAll(".f-type:checked").forEach(cb => params.append("type", cb.value));
+  document.querySelectorAll(".f-power:checked").forEach(cb => params.append("power", cb.value));
+  params.set("budget_max", budgetRange.value);
+  const q = document.getElementById("searchInput").value.trim();
+  if (q) params.set("q", q);
+
+  const res = await fetch(`/api/compresseurs?${params.toString()}`);
+  const data = await res.json();
+  const combined = [...data.compresseurs, ...data.pieces];
+  allItemsCache = combined;
+  document.getElementById("catCount").textContent = `${combined.length} produits`;
+
+  const grid = document.getElementById("productGrid");
+  if (combined.length === 0) {
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;">Aucun produit ne correspond aux filtres sélectionnés.</div>`;
+    return;
+  }
+
+  grid.innerHTML = combined.map((item, idx) => {
+    const isPiece = item.kind === "piece";
+    const title = isPiece ? item.nom : `${item.marque} ${item.modele}`;
+    const badge = isPiece ? item.categorie : item.utilisation_principale;
+    const specs = isPiece
+      ? item.compatibilite
+      : `${item.type_compresseur} · ${item.puissance_kw} kW · ${item.pression_max_bar} bar · ${Math.round(item.debit_m3_min * 1000)} L/min`;
+    const devisHref = isPiece ? `/devis` : `/devis?compresseur=${encodeURIComponent(item.id_compresseur)}`;
+
+    return `
+      <article class="product-card">
+        <div class="product-thumb">${renderCompressorSVG(item.type_compresseur, "sm")}</div>
+        <span class="badge">${badge}</span>
+        <h3 class="product-name">${title}</h3>
+        <div class="product-specs">${specs}</div>
+        <div class="product-footer">
+          <span class="price-tag">${formatMad(item.prix_vente_mad)}</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline-navy btn-sm" onclick="showProductModal(${idx})" data-i18n="btn_details">Détails</button>
+            <a href="${devisHref}" class="btn btn-orange btn-sm" data-i18n="btn_demander_devis">Demander devis</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+  setLanguage(getCurrentLang());
+}
+
+function showProductModal(idx) {
+  const item = allItemsCache[idx];
+  if (!item) return;
+  const isPiece = item.kind === "piece";
+  const title = isPiece ? item.nom : `${item.marque} ${item.modele} (${item.type_compresseur})`;
+  const badge = isPiece ? item.categorie : item.utilisation_principale;
+  openDetailsModal(title, badge, item.description, item.prix_vente_mad, isPiece ? null : item.id_compresseur);
+}
+
+loadCatalogue();
+</script>
+{% endblock %}

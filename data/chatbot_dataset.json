@@ -1,0 +1,1874 @@
+[
+  {
+    "text": "bonjour",
+    "intent": "salutation"
+  },
+  {
+    "text": "bonsoir",
+    "intent": "salutation"
+  },
+  {
+    "text": "salut l'equipe",
+    "intent": "salutation"
+  },
+  {
+    "text": "salam alaykum",
+    "intent": "salutation"
+  },
+  {
+    "text": "bonjour assistant airpro",
+    "intent": "salutation"
+  },
+  {
+    "text": "hello pouvez vous m'aider",
+    "intent": "salutation"
+  },
+  {
+    "text": "salam cv labas",
+    "intent": "salutation"
+  },
+  {
+    "text": "marhaba bghit ma3loumat",
+    "intent": "salutation"
+  },
+  {
+    "text": "bonjour je cherche des renseignements",
+    "intent": "salutation"
+  },
+  {
+    "text": "coucou besoin d'aide",
+    "intent": "salutation"
+  },
+  {
+    "text": "bonsoir monsieur",
+    "intent": "salutation"
+  },
+  {
+    "text": "salut",
+    "intent": "salutation"
+  },
+  {
+    "text": "bonjour airpro maroc",
+    "intent": "salutation"
+  },
+  {
+    "text": "hey salut",
+    "intent": "salutation"
+  },
+  {
+    "text": "salam je veux des infos",
+    "intent": "salutation"
+  },
+  {
+    "text": "svp salam alaykum ?",
+    "intent": "salutation"
+  },
+  {
+    "text": "est ce que bnsoir monsieur merci",
+    "intent": "salutation"
+  },
+  {
+    "text": "svp bonsoir ?",
+    "intent": "salutation"
+  },
+  {
+    "text": "svp bonjour je cherche des renseignements",
+    "intent": "salutation"
+  },
+  {
+    "text": "svp salam cv labas au maroc",
+    "intent": "salutation"
+  },
+  {
+    "text": "bonjour airpro mroc ?",
+    "intent": "salutation"
+  },
+  {
+    "text": "salam alakum svp",
+    "intent": "salutation"
+  },
+  {
+    "text": "stp hey salut merci",
+    "intent": "salutation"
+  },
+  {
+    "text": "bonjour salt merci",
+    "intent": "salutation"
+  },
+  {
+    "text": "bonjour assistnat airpro",
+    "intent": "salutation"
+  },
+  {
+    "text": "bosoir",
+    "intent": "salutation"
+  },
+  {
+    "text": "hey salut au maroc",
+    "intent": "salutation"
+  },
+  {
+    "text": "stp salut l'equpe svp",
+    "intent": "salutation"
+  },
+  {
+    "text": "svp bonsoir monsieur merci",
+    "intent": "salutation"
+  },
+  {
+    "text": "bonjour salut l'equipe au marco",
+    "intent": "salutation"
+  },
+  {
+    "text": "helo pouvez vous m'aider",
+    "intent": "salutation"
+  },
+  {
+    "text": "est ce que coucoou besoin d'aide svp",
+    "intent": "salutation"
+  },
+  {
+    "text": "stp salut l'equiipe ?",
+    "intent": "salutation"
+  },
+  {
+    "text": "stp salam cv labas ?",
+    "intent": "salutation"
+  },
+  {
+    "text": "dtes moi salut l'equipe au maroc",
+    "intent": "salutation"
+  },
+  {
+    "text": "svp bonsoir monsieur",
+    "intent": "salutation"
+  },
+  {
+    "text": "bonjour salam cv labas merci",
+    "intent": "salutation"
+  },
+  {
+    "text": "stp bonjour je cherche des renseignements merci",
+    "intent": "salutation"
+  },
+  {
+    "text": "est ce que bonjour",
+    "intent": "salutation"
+  },
+  {
+    "text": "est ce que bonjuor airpro maroc svp",
+    "intent": "salutation"
+  },
+  {
+    "text": "bonjour je cherche des renesignements",
+    "intent": "salutation"
+  },
+  {
+    "text": "saam je veux des infos merci",
+    "intent": "salutation"
+  },
+  {
+    "text": "salam je veux des infos svp",
+    "intent": "salutation"
+  },
+  {
+    "text": "dites moi salam je veux des infos",
+    "intent": "salutation"
+  },
+  {
+    "text": "hey salut merci",
+    "intent": "salutation"
+  },
+  {
+    "text": "est ce que salut l'equipe au maroc",
+    "intent": "salutation"
+  },
+  {
+    "text": "stp salut l'equipe merci",
+    "intent": "salutation"
+  },
+  {
+    "text": "svp salam cv labas merci",
+    "intent": "salutation"
+  },
+  {
+    "text": "svp saluut",
+    "intent": "salutation"
+  },
+  {
+    "text": "marhaba bghit ma3lomat ?",
+    "intent": "salutation"
+  },
+  {
+    "text": "svp bonjour je cherche des renseignements merci",
+    "intent": "salutation"
+  },
+  {
+    "text": "est ce que salut",
+    "intent": "salutation"
+  },
+  {
+    "text": "quelle est la difference entre un compresseur a piston et a vis",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "c quoi la difference entre piston et vis",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "comparaison compresseur a vis vs compresseur a piston",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "pourquoi choisir un compresseur a vis plutot que piston",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "avantage compresseur sans huile oil free",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "difference entre compresseur fixe et mobile diesel",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "lequel est plus silencieux piston ou vis",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "compresseur pour fonctionnement continu 24h",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "quelle technologie dure plus longtemps",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "piston ou a vis pour un atelier",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "difference compresseur lubrifie et sans huile",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "pourquoi prendre un compresseur mobile de chantier",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "quel type pour usage intermittent",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "comparatif entre vis fixe et piston",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "c est quoi un compresseur sans huile agroalimentaire",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "stp comparatif enntre vis fixe et piston",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "svp quelle technologie dure plus longtemps",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "dites moi piston ou a vis pour un atelier au maroc",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "bonjour quel type pour usage intermiittent ?",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "bonjour lequel est plus silencieux piston ou vis au maroc",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "est ce que quelle est la difference entre un compresseur a piston et a vis",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "c quoi la difference entre piston et vis au maroc",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "quel tyype pour usage intermittent",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "svp leequel est plus silencieux piston ou vis svp",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "est ce que quelle est la difference entre un compresseur a piston et a vis merci",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "svp compresseur pour fonctionnement continu 24h au maroc",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "bonjour comparaison compresseur a vis vs compresseur a piston",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "avantage compresseur sans huile oil free au mraoc",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "svp avantage compresseur sans huie oil free",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "c est quoi un compresseur sans huile agroalimentaire mrci",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "dites moi c quuoi la difference entre piston et vis",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "dies moi c est quoi un compresseur sans huile agroalimentaire ?",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "dites moi difference compresseur lubrifei et sans huile merci",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "stp pourquoi prenre un compresseur mobile de chantier ?",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "piston ou a vis pur un atelier",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "stp c est quoi un compresseur sans huile agroalimentaire",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "stp difference entre compresseur fixe et mobile diesel ?",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "stp pourquoi prendre un compresseur mobile de chantier merci",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "est ce que quel type pour usage intermittent meri",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "svp c quoi la difference entre piston et vis svp",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "dites moi pourquoi prendre un compresseur mobile de chantier ?",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "est ce que pourquoi choisir un compresseur a vis plutot que piston svp",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "stp comparatif entre vis fixe et piston merci",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "est ce que c quoi la difference entre piston et vis au maroc",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "quelle est la difference entre un compresseur a piston et a vis svp",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "stp difference compresseur lubrifie et sans huile ?",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "est ce que quelle technologie dure plus longtemps au maroc",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "est ce que c quoi la difference entre piston et vis ?",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "dies moi piston ou a vis pour un atelier ?",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "est ce que pourquoi choisir un compresseur a vis plutot que piston ?",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "dites moi quel type pour usage intermittent au maroc",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "svp pourquoi prendre un compresseur mobile de chantier ?",
+    "intent": "comparaison_types"
+  },
+  {
+    "text": "quel compresseur choisir pour un garage automobile",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "je cherche un compresseur pour carrosserie et peinture",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "quel modele pour une menuiserie poussiereuse",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "recommandation compresseur pour chantier btp sablage",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "compresseur adapte pour usine agroalimentaire ou pharma",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "j ai besoin de 600 l/min a 10 bar que conseillez vous",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "quel compresseur pour cles a chocs et outils pneumatiques",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "aider moi a choisir le bon compresseur",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "quel debit faut il pour cabine de peinture",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "mon budget est de 15000 mad quel modele prendre",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "machine adaptee pour petite industrie 8h par jour",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "pouvez vous me recommander un modele abac ou atlas copco",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "besoin d air comprime pour ligne d assemblage",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "quel compresseur 200l ou 500l pour atelier mecanique",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "conseil achat compresseur professionnel",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "svp quel compresseur choisir pour un garage automobile",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "bonjour besoin d air comprime pour ligne d assemblage",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "svp beesoin d air comprime pour ligne d assemblage svp",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "bonjour quel compresseur 200l ou 500l pour ateier mecanique ?",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "stp quel compresseur pour cles a chocs et outils pneumatiques svp",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "stp besoin d air comprime pour lgne d assemblage svp",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "stp je cherche un copresseur pour carrosserie et peinture ?",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "bonjour mon budget est de 15000 mad quel modele prendre svp",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "bonjour j ai besoin de 600 l/min a 10 bar que conseillez vous merci",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "boonjour je cherche un compresseur pour carrosserie et peinture merci",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "quel debit faut il pour cabine de peinture merci",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "bonjour j ai besoin de 600 l/min a 10 bar que conseillez vous",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "stp conseil achat compresseur professionnel merci",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "stp pouvez vous me recommander un modee abac ou atlas copco merci",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "stp pouvez vous me recommander un moddele abac ou atlas copco merci",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "dies moi mon budget est de 15000 mad quel modele prendre svp",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "bonjour recommandation compresseur pour chantier btp sablage merci",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "bonjour aider moi a choisir le bon compresseur au maroc",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "aidr moi a choisir le bon compresseur",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "est ce que mahine adaptee pour petite industrie 8h par jour merci",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "svp besoin d air comprime pour ligne d assemblage ?",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "dites moi aider moi a choisir le bon compresseur",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "est ce que puovez vous me recommander un modele abac ou atlas copco au maroc",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "svp recommandation compresseur pour chantier btp sablage",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "svp quel debit faut il pour cabine de peinture",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "dites moi machine adaptee pour petite industrie 8h par jour merci",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "quel compresseur pouur cles a chocs et outils pneumatiques merci",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "compresseur adapte pour usne agroalimentaire ou pharma merci",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "est ce que je cherche un compresseur pour carrosserie et peinture svp",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "dites moi j ai besoin de 600 l/min a 10 bar que conseillez vous",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "est ce que quel compresseur pour cles a chocs et outils pneumatiques ?",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "bonjour quel compresseur pour cles a cocs et outils pneumatiques svp",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "bonjour quel compresseur 200l ou 500l pour atelier mecanique au maroc",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "est ce que mon budget est de 15000 mad quel modele prendre",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "dites moi besoin d air compime pour ligne d assemblage au maroc",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "quel compresseur 200l ou 500l pour atelier mecanique au maroc",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "dites moi besoin d air comprime pour ligne d assemblage ?",
+    "intent": "recommandation_besoin"
+  },
+  {
+    "text": "quel est le prix d un compresseur a piston 200l",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "combien coute un compresseur a vis 7.5 kw",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "vos tarifs en dirhams mad s il vous plait",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "quel est le prix du kit filtre et huile",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "combien coute l installation et mise en service",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "avez vous des compresseurs a moins de 10000 mad",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "grille tarifaire du catalogue airpro",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "prix moyen compresseur atlas copco ou kaeser",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "c est combien la tva sur les compresseurs",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "quel est le cout d un compresseur mobile diesel",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "budget minimum pour un compresseur de garage",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "prix compresseur 50l ou 100l",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "est ce que les prix sont en ht ou ttc",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "tarif abac fiac ingersoll rand",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "combien faut il prevoir pour un compresseur industriel",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "bonjour grille tarifaire du catalogue airrpro",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "bonjour tarif abac fiac ingersoll rand ?",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "c est combien la tva sur les compresseurs au maroc",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "est ce que combien coute un compresseur a vis 7.5 kw au maroc",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "vos tarifs en dirhhams mad s il vous plait svp",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "avez vous des compresseurs a moins de 10000 mad au maroc",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "cobien coute l installation et mise en service",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "bugdet minimum pour un compresseur de garage",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "tarif abbac fiac ingersoll rand merci",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "svp quel est le cout d un compresseur mobile diesel au maroc",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "dites moi vos tarifs en dirhams mad s il vous plait merci",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "dites moi combien coute un compresseur a vis 7.5 kw",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "est ce que quel est le cout d un compresseur mobile deisel au maroc",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "est ce que quel est le cout d un compresseur mobile desel",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "dites moi est ce que les pix sont en ht ou ttc",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "est ce que c est combien la tva sur les compresseurs svp",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "bonjour tarif abbac fiac ingersoll rand",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "svp grille tarifaire du catalogue airpo",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "bonjour prix moyen compresseur atlas cpoco ou kaeser",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "bonjour combien coute l installation et mise en service ?",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "dittes moi quel est le cout d un compresseur mobile diesel",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "bonjour vos tarifs en dirams mad s il vous plait ?",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "dites moi combien faut il prevoir pour un compresseur industriel",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "c est combien la tva sur les compresseurs merci",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "svp combien coute un compresseur a vis 7.5 kw",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "svp est ce que les prix sont en ht ou ttc",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "prix moyeen compresseur atlas copco ou kaeser",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "stp quel est le prix du kit filte et huile",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "dites moi prix compresseur 50l ou 100l svp",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "stp combien coute l installation et mise en service svp",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "svp quel est le prix du kit filtre et hile",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "svp trif abac fiac ingersoll rand svp",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "dits moi prix compresseur 50l ou 100l ?",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "est ce que vos tarifs en dirhams mad s il vous plait au maroc",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "stp quel est le cout d un compresseur mobile diesel au maroc",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "vos tarifs en dirhams mad s il vous plait svp",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "pix moyen compresseur atlas copco ou kaeser",
+    "intent": "prix_budget"
+  },
+  {
+    "text": "oui genere moi un devis",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "je veux obtenir un devis pdf",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "pouvez vous me preparer un devis",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "creer un devis pour mon entreprise avec ice",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "envoyer une offre de prix proforma",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "je souhaite commander et avoir un devis officiel",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "faire un devis pour compresseur a piston 200l",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "telecharger le devis en pdf",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "oui je veux un devis s il vous plait",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "generer facture proforma pour garage",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "demande de devis personnalise",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "etablir un devis avec installation",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "je voudrais un chiffrage complet",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "preparer un devis ttc",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "oui merci fais moi le devis",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "pouvez vous me preparer un devis merci",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "svp je veux obtenri un devis pdf",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "bonjour faire un devis pour compresseur a piston 200l au maroc",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "stp faire un devis pour compresseur a piston 200l mrci",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "svp deamnde de devis personnalise svp",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "oui je veux un devis s il vouus plait ?",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "svp oui genere moi un deevis svp",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "svp demande de devis personnalise svp",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "dites moi demande de devis personnalise",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "bonjour creer un devis pour mon entreprise avec ice",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "stp oui meri fais moi le devis ?",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "etablir un devis avec installation merci",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "telecharger le devis en pdf au maroc",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "stp faire un devis pour compresseur a pston 200l merci",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "bonjour oui mrci fais moi le devis",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "est ce que creer un devis pour mon entreprise avec ice merci",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "est ce que je voudrais un chiffrage complet svp",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "dites moi telechagrer le devis en pdf",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "demande de devis personnalise au maroc",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "stp telechrager le devis en pdf au maroc",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "est ce que faire un devis por compresseur a piston 200l au maroc",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "stp je veux obtenir un devis pdf svp",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "dites moi preparer un devvis ttc",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "svp oui genere moi un devis mercci",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "stp pouvez vous me preparer un devis au maroc",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "generer facture profoma pour garage ?",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "oui merci fais moi le devis au maroc",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "demande de deis personnalise ?",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "bonjour preparer un devis ttc au maroc",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "bonjour pouvez vous me preparer un devis ?",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "est ce que oui je veux un devis s il vous plait ?",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "envoyer une offre de prx proforma au maroc",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "stp etablir un devis avec insttallation merci",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "dites moi telecharger le devis en pdf au marroc",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "stp oui merci fais moi le devis ?",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "dites moi creer un devis pour mon entreprise avec ice au maroc",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "stp oui genere moi un devis",
+    "intent": "demande_devis"
+  },
+  {
+    "text": "vous livrez a casablanca",
+    "intent": "livraison"
+  },
+  {
+    "text": "faites vous la livraison partout au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "quels sont les delais de livraison pour rabat ou tanger",
+    "intent": "livraison"
+  },
+  {
+    "text": "livrez vous a agadir marrakech fes oujda",
+    "intent": "livraison"
+  },
+  {
+    "text": "combien de temps pour recevoir les pieces de rechange",
+    "intent": "livraison"
+  },
+  {
+    "text": "comment se passe le transport et la livraison",
+    "intent": "livraison"
+  },
+  {
+    "text": "est ce que vous livrez sur chantier btp",
+    "intent": "livraison"
+  },
+  {
+    "text": "frais de livraison pour el jadida ou meknes",
+    "intent": "livraison"
+  },
+  {
+    "text": "delai d expedition des compresseurs en stock",
+    "intent": "livraison"
+  },
+  {
+    "text": "livraison sous 24h 72h possible",
+    "intent": "livraison"
+  },
+  {
+    "text": "pouvons nous recuperer le materiel a casablanca",
+    "intent": "livraison"
+  },
+  {
+    "text": "expedition vers kenitra et tetouan",
+    "intent": "livraison"
+  },
+  {
+    "text": "quand arrive ma commande",
+    "intent": "livraison"
+  },
+  {
+    "text": "zone de livraison au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "transporteur et mise en route sur site",
+    "intent": "livraison"
+  },
+  {
+    "text": "est ce que est ce que vous livrez sur chantier btp",
+    "intent": "livraison"
+  },
+  {
+    "text": "frais de livraison pour el jadia ou meknes ?",
+    "intent": "livraison"
+  },
+  {
+    "text": "dites moi faiites vous la livraison partout au maroc au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "bonjour faites vous la livraison partout au maroc svp",
+    "intent": "livraison"
+  },
+  {
+    "text": "pouvons nous recuperer le materiel a casablanca svp",
+    "intent": "livraison"
+  },
+  {
+    "text": "dites moi zone de livraison au maroc au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "est ce que pouvons nous recuperer le materiel a casablanca au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "dites moi vous livrez a kasablanka",
+    "intent": "livraison"
+  },
+  {
+    "text": "expedition vers kenitra et tetouan au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "est ce que quand arrive ma commande",
+    "intent": "livraison"
+  },
+  {
+    "text": "svp frais de livraison pour el jadida ou meknes",
+    "intent": "livraison"
+  },
+  {
+    "text": "stp vous livvrez a casablanca",
+    "intent": "livraison"
+  },
+  {
+    "text": "dites moi lirvez vous a agadir marrakech fes oujda au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "dites moi faites voous la livraison partout au maroc au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "bonjour livrez vous a agadr marrakech fes oujda",
+    "intent": "livraison"
+  },
+  {
+    "text": "stp transpoorteur et mise en route sur site",
+    "intent": "livraison"
+  },
+  {
+    "text": "stp livraison sous 24h 72h possible",
+    "intent": "livraison"
+  },
+  {
+    "text": "stp expedition vers kenitra et tetouan au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "bonjour livrez vous a agadir marrakech fes oujda au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "stp livraison sous 24h 72h posible merci",
+    "intent": "livraison"
+  },
+  {
+    "text": "est ce que zone de livraison au maroc au marc",
+    "intent": "livraison"
+  },
+  {
+    "text": "bonjour expedition vers kenitra et tetouan svp",
+    "intent": "livraison"
+  },
+  {
+    "text": "dites moi livrez vus a agadir marrakech fes oujda svp",
+    "intent": "livraison"
+  },
+  {
+    "text": "pouvons nous reecuperer le materiel a casablanca",
+    "intent": "livraison"
+  },
+  {
+    "text": "stp livraison sos 24h 72h possible",
+    "intent": "livraison"
+  },
+  {
+    "text": "svp quels sont les delais de livraison pour rabat ou tanger ?",
+    "intent": "livraison"
+  },
+  {
+    "text": "stp transporteur et mise en route sur site merci",
+    "intent": "livraison"
+  },
+  {
+    "text": "svp zone de livraison au maroc svp",
+    "intent": "livraison"
+  },
+  {
+    "text": "frais de livraison pour el jadida ou meknes svp",
+    "intent": "livraison"
+  },
+  {
+    "text": "est ce que expedition vers kenitra et tetouan au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "dites moi quand arrve ma commande svp",
+    "intent": "livraison"
+  },
+  {
+    "text": "delai d expedition des compressseurs en stock au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "est ce que faites vous la livraison partout au marc ?",
+    "intent": "livraison"
+  },
+  {
+    "text": "est ce que livrez vous a agadir marrakch fes oujda",
+    "intent": "livraison"
+  },
+  {
+    "text": "bonjour combien de temps pour recevoir les pieces de rechange",
+    "intent": "livraison"
+  },
+  {
+    "text": "bonjour quels sont les delais de livraison pour rabat ou tanger au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "dites moi exppedition vers kenitra et tetouan au maroc",
+    "intent": "livraison"
+  },
+  {
+    "text": "vendez vous des pieces de rechange et filtres",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "comment entretenir un compresseur a piston ou a vis",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "quelle est la garantie sur vos compresseurs",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "avez vous du stock de kit filtre plus huile",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "service apres vente sav et maintenance",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "frequence de vidange et purge des condensats",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "je cherche un separateur air huile et filtre aspiration",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "proposez vous un contrat de maintenance annuel",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "reparation et depannage compresseur en panne",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "disponibilite des pieces detachees abac fiac atlas copco",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "avez vous des secheurs d air frigorifiques",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "entretien periodique apres combien d heures",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "qui fait la mise en service technique",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "garantie constructeur et intervention technicien",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "ou acheter huile compresseur et filtre",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "bonjour garantie constrcteur et intervention technicien merci",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "bonjour avez vous du stock de kit filtre plus huile au maroc",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "stp garantie constructeur et intervention technicien",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "dites moi frequence de vidange et prge des condensats",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "comment entretenir un cmpresseur a piston ou a vis au maroc",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "stp qui fait la mise en service technique ?",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "dites moi qui fait la mise en service technqiue ?",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "dites moi qui fait la mise en service technique",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "dites moi quelle est la garantie sur vos compresseurs svp",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "est ce que comment entretenir un compresseur a piston ou a vis",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "stp quelle est la garantie sur vos compresseurs",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "reparation et depannage compreseur en panne",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "disponibilite des pieces detachees abac fiac atlas copco au marc",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "qui fait la mse en service technique",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "proposez vouus un contrat de maintenance annuel au maroc",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "comment entreetnir un compresseur a piston ou a vis svp",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "est ce que disponibilite des piecces detachees abac fiac atlas copco merci",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "dites moi proposez vous un contrat de maintenance annuel merci",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "est ce que garantie constructeur et intervention technicien",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "est ce que reparattion et depannage compresseur en panne ?",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "bonjour garatie constructeur et intervention technicien au maroc",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "est ce que frequence de vidange et purge des condensats svp",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "bonjour avz vous des secheurs d air frigorifiques",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "reparation et depannage compresseur en panne merci",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "stp reparation et depannage compresseur en panne",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "est ce que garantie constructeur et intervention technicien au maroc",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "entretien periodique aprs combien d heures svp",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "svp reparation et depnnage compresseur en panne ?",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "dites moi garantie constructeur et intervention technicien svp",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "svp disponibilite des pieces detachees abac fiac atlas copco au maroc",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "qui fait la mise en service technique merci",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "est ce que disponibilite des pieces detachees abac fiac atlas copco",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "est ce que service apres vente sav et maintenance svp",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "est ce que disponibilite des pieces detachees abac fiac atlas copco au maroc",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "bonjour avez vos du stock de kit filtre plus huile au maroc",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "stp entretien periodique apres combien d heures merci",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "svp kelle est la garantie sur vos compresseurs merci",
+    "intent": "maintenance_pieces"
+  },
+  {
+    "text": "quelle est votre adresse a casablanca",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "quel est votre numero de telephone",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "donnez moi votre email de contact",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "quels sont vos horaires d ouverture",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "quel est votre numero ice et rc",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "comment contacter le service commercial",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "etes vous ouverts le samedi",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "ou se trouve votre showroom ou entrepot",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "coordonnees de la societe airpro maroc",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "puis je appeler un conseiller technique",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "adresse sidi bernoussi casablanca",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "horaires de travail en semaine",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "email pour envoyer notre bon de commande",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "telephone whatsapp service client",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "informations legales entreprise airpro",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "bonjour adresse sidi bernousi casablanca au maroc",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "dites moi email pour envoyer notre bon de commande",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "est ce que quel est votre numero ice et rc",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "stp adresse sidi bernoussi csablanca",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "stp quels sont vos horaires d ouverture ?",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "stp email pour envoyer notre bon de commande svp",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "est ce que ou se trouve voter showroom ou entrepot au maroc",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "boonjour quel est votre numero de telephone",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "stp telephone whatsapp servvice client merci",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "bonjour quel est votre numero de telephone",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "donnez moi votre email de cntact merci",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "etes vous ouverts le saamedi",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "etes vous ouverts le samedi svp",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "stp qules sont vos horaires d ouverture ?",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "est ce que comment contacter le service commercial",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "quels snot vos horaires d ouverture ?",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "dites moi email pour envoyer notre bon de commande au maroc",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "est ce que adresse sidi bernuossi casablanca merci",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "bonjour quel est votre numro de telephone au maroc",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "coordonees de la societe airpro maroc svp",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "stp telephone whatsapp service client",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "dites moi puis je appeler un conseiller technique meci",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "informations legales entrreprise airpro merci",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "bonjour quelle est votre adresse a casablanca",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "stp teephone whatsapp service client",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "bonjour horaires de travail en semaine au maroc",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "stp comment contacter le service commercial svp",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "est ce que comment contacter le service commercial merci",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "stp quel est vore numero de telephone",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "est ce que puis je appeler un conseiller technique",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "adresse sidi bernoussi casablanca svp",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "est ce que adresse sidi bernoussi casablanca",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "dites moi informations lgales entreprise airpro",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "stp comment contacter le service commercial ?",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "comment cnotacter le service commercial au maroc",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "est ce que telephone whatsapp serviec client merci",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "svp etes vous ouverts le sameid ?",
+    "intent": "contact_horaires"
+  },
+  {
+    "text": "merci beaucoup pour votre aide",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "parfait c est tres clair merci",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "shoukran jazilan",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "super merci a bientot",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "au revoir bonne journee",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "merci pour les explications",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "c est note merci bien",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "parfait bonne continuation",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "top merci beaucoup",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "merci a vous",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "bonne soiree au revoir",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "d accord merci pour tout",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "tres bien merci assistant",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "ok super merci",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "a plus tard merci",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "bonjour mercci beaucoup pour votre aide svp",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "dites moi super merci a bientot ?",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "bonjour tres bien merci assisstant ?",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "stp tres bien mreci assistant au maroc",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "dites moi tres bien merci assistant ?",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "est ce que merci beaucoup pour votre aide au maroc",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "ok suer merci svp",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "dites moi a plus tard merci ?",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "svp parfait c est tres clair merci au maroc",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "a plus tard merci au maroc",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "svp merci pour les explications au maroc",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "svp merci pour les explications",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "est ce que ok super merci",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "shoukran jazilan svp",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "est ce que parfait bonne continuation ?",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "bonour parfait bonne continuation merci",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "bonjour top merci beaucoup",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "stp super merci a bientot",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "bonnne soiree au revoir merci",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "svp d accord merci pur tout svp",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "bnjour merci a vous ?",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "dites moi top merci beaucoup merci",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "dites moi top meri beaucoup",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "stp c est note merci bien svp",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "mrci pour les explications",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "stp merci beaucoup pour votre aied merci",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "bonjour d accord merci pour tout",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "est ce que pafait c est tres clair merci au maroc",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "a plus tard merci svp",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "bonojur top merci beaucoup merci",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "stp merci pour les explications",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "bonjour c est nte merci bien",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "est ce que parfait bone continuation au maroc",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "c est note merci bien au marco",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "stp au revor bonne journee",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "est ce que merci a vous au maoc",
+    "intent": "remerciement_au_revoir"
+  },
+  {
+    "text": "est ce que merci beaucoup pour vote aide svp",
+    "intent": "remerciement_au_revoir"
+  }
+]

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}AIRPRO MAROC — Connexion{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:520px;margin-top:24px;">
+  <div class="card">
+    <h2 style="margin-top:0;color:var(--navy);" data-i18n="auth_login_title">Connexion à votre espace</h2>
+    <p style="font-size:0.9rem;color:var(--muted);margin-top:-6px;">
+      Connectez-vous en tant que <strong>Client</strong> (demander et télécharger vos devis) ou <strong>Admin</strong> (Amine — accès au Dashboard global).
+    </p>
+
+    <div id="loginError" style="display:none;background:#fee2e2;color:#991b1b;padding:10px 14px;border-radius:10px;font-size:0.88rem;margin-bottom:14px;"></div>
+
+    <form id="loginForm">
+      <div class="form-field">
+        <label for="loginEmail">Email (ou « Amine » pour l'admin)</label>
+        <input type="text" id="loginEmail" class="form-control" placeholder="exemple@entreprise.ma" required>
+      </div>
+      <div class="form-field">
+        <label for="loginPassword">Mot de passe</label>
+        <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-orange" style="width:100%;" data-i18n="nav_login">Connexion</button>
+    </form>
+
+    <div style="margin-top:18px;padding:14px;background:#f4f6f9;border-radius:12px;font-size:0.84rem;">
+      <div style="font-weight:700;color:var(--navy);margin-bottom:8px;">Comptes de démonstration :</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <span><strong>Admin (Amine)</strong> : amine@airpro-maroc.ma / Amine@2026</span>
+        <button type="button" class="btn btn-outline-navy btn-sm" onclick="fillDemo('amine@airpro-maroc.ma','Amine@2026')">Remplir</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span><strong>Client</strong> : client@garage-atlas.ma / Client@2026</span>
+        <button type="button" class="btn btn-outline-navy btn-sm" onclick="fillDemo('client@garage-atlas.ma','Client@2026')">Remplir</button>
+      </div>
+    </div>
+
+    <p style="text-align:center;font-size:0.88rem;margin-top:16px;margin-bottom:0;">
+      Nouveau client ? <a href="{{ url_for('pages.inscription') }}" style="color:var(--orange);font-weight:700;">Créer un compte client</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const nextUrl = "{{ next_url }}";
+
+function fillDemo(email, pwd) {
+  document.getElementById("loginEmail").value = email;
+  document.getElementById("loginPassword").value = pwd;
+}
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("loginError");
+  errEl.style.display = "none";
+
+  const res = await fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: document.getElementById("loginEmail").value,
+      password: document.getElementById("loginPassword").value,
+      next: nextUrl,
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    errEl.textContent = data.error || "Erreur de connexion.";
+    errEl.style.display = "block";
+    return;
+  }
+  window.location.href = data.redirect || "/";
+});
+</script>
+{% endblock %}

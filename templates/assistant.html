@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}AIRPRO MAROC — Assistant AirPro (NLP){% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="chat-layout">
+    <section class="chat-box">
+      <div class="chat-header">
+        <div>
+          <span data-i18n="chat_title">Assistant AirPro</span>
+          <span class="status-dot"></span>
+          <span style="font-size:0.82rem;font-weight:500;opacity:0.85;" data-i18n="chat_online">en ligne</span>
+        </div>
+        <span style="font-size:0.8rem;opacity:0.8;">TF-IDF + LogisticRegression ({{ chat_metrics.cv_accuracy }} %)</span>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg-bot">
+          Bonjour ! Je suis l'Assistant AirPro. Posez-moi vos questions sur nos compresseurs (piston vs vis, prix, livraison au Maroc, entretien) ou demandez un devis PDF, même avec des fautes de frappe !
+          <div class="msg-meta">Intention initiale · prêt</div>
+        </div>
+      </div>
+
+      <div class="chat-chips">
+        <button type="button" class="chip-btn" onclick="sendQuick('Bonjour, c quoi la difrence entre compreseur a piston et a vis ?')">Difrence piston &amp; vis ?</button>
+        <button type="button" class="chip-btn" onclick="sendQuick('vous livrez a casablanka ?')">Livraison Casablanka ?</button>
+        <button type="button" class="chip-btn" onclick="sendQuick('oui, genere moi un devis')">Générer un devis PDF</button>
+        <button type="button" class="chip-btn" onclick="sendQuick('kit filtre huile et entretien ?')">Pièces &amp; entretien</button>
+        <button type="button" class="chip-btn" onclick="sendQuick('quelle est la meteo sur mars ?')">Test hors-sujet (repli)</button>
+      </div>
+
+      <form class="chat-input-bar" id="chatForm">
+        <input type="text" id="chatInput" data-i18n-ph="chat_ph" placeholder="Écrivez votre message..." autocomplete="off">
+        <button type="submit" class="btn btn-orange" data-i18n="chat_send">Envoyer</button>
+      </form>
+    </section>
+
+    <aside class="card">
+      <h2 style="margin-top:0;color:var(--navy);" data-i18n="nlp_title">Pipeline NLP</h2>
+
+      <div class="nlp-step">
+        <strong>Message (avec fautes)</strong>
+        <div id="pipeRaw" style="font-size:0.85rem;color:var(--muted);margin-top:4px;">En attente d'un message...</div>
+      </div>
+      <div class="nlp-arrow">▼</div>
+
+      <div class="nlp-step">
+        <strong>Prétraitement</strong>
+        <div id="pipeNorm" style="font-size:0.85rem;color:var(--muted);margin-top:4px;">minuscules, normalisation sans accents</div>
+      </div>
+      <div class="nlp-arrow">▼</div>
+
+      <div class="nlp-step">
+        <strong>TF-IDF (n-grammes)</strong>
+        <div id="pipeTfidf" style="font-size:0.85rem;color:var(--muted);margin-top:4px;">vectorisation caractères (2–5)</div>
+      </div>
+      <div class="nlp-arrow">▼</div>
+
+      <div class="nlp-step">
+        <strong>Régression logistique</strong>
+        <div id="pipeClf" style="font-size:0.85rem;color:var(--muted);margin-top:4px;">{{ chat_metrics.cv_accuracy }} % en validation croisée</div>
+      </div>
+      <div class="nlp-arrow">▼</div>
+
+      <div class="nlp-step ok" id="pipeResultBox">
+        <strong>Réponse ou repli</strong>
+        <div id="pipeResult" style="font-size:0.85rem;color:var(--muted);margin-top:4px;">si confiance &lt; {{ chat_metrics.threshold }}</div>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const messagesEl = document.getElementById("chatMessages");
+const chatInput = document.getElementById("chatInput");
+
+function appendMessage(html, cls) {
+  const div = document.createElement("div");
+  div.className = cls;
+  div.innerHTML = html;
+  messagesEl.appendChild(div);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function sendQuick(text) {
+  chatInput.value = text;
+  submitChatMessage();
+}
+
+async function submitChatMessage() {
+  const text = chatInput.value.trim();
+  if (!text) return;
+  chatInput.value = "";
+  appendMessage(text, "msg-user");
+
+  const res = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: text, lang: getCurrentLang() }),
+  });
+  const data = await res.json();
+
+  let botHtml = `<div>${data.response}</div>`;
+  if (data.auth_required) {
+    botHtml += `<div style="margin-top:8px;"><a href="/connexion?next=/assistant" class="btn btn-orange btn-sm">🔐 Se connecter / S'inscrire</a></div>`;
+  } else if (data.pdf_url && data.devis) {
+    botHtml += `<div style="margin-top:8px;"><a href="${data.pdf_url}" class="btn btn-orange btn-sm">📄 ${data.devis.pdf_filename} (${formatMad(data.devis.total_ttc_mad)} TTC)</a></div>`;
+  }
+  botHtml += `<div class="msg-meta">Intention détectée : <strong>${data.intent}</strong> · confiance ${data.confidence} · ${data.latency_ms} ms</div>`;
+  appendMessage(botHtml, "msg-bot");
+
+  // Mise à jour en direct du Pipeline NLP
+  const tr = data.pipeline_trace;
+  document.getElementById("pipeRaw").textContent = `« ${tr.raw} »`;
+  document.getElementById("pipeNorm").textContent = `« ${tr.preprocessed} »`;
+  document.getElementById("pipeTfidf").textContent = `${tr.ngram_count} n-grammes actifs`;
+  document.getElementById("pipeClf").textContent = `${tr.cv_accuracy} % CV · prédit : ${data.intent} (${data.confidence})`;
+  const resBox = document.getElementById("pipeResultBox");
+  resBox.classList.toggle("ok", !data.is_fallback);
+  resBox.classList.toggle("fallback", data.is_fallback);
+  document.getElementById("pipeResult").textContent = data.is_fallback
+    ? `Repli déclenché (${data.confidence} < ${tr.threshold})`
+    : `Réponse directe (${data.confidence} >= ${tr.threshold})`;
+}
+
+document.getElementById("chatForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  submitChatMessage();
+});
+</script>
+{% endblock %}

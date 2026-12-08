@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}AIRPRO MAROC — Dashboard Data Analytics{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2 style="margin-top:0;color:var(--navy);" data-i18n="dash_title">Dashboard Data Analytics</h2>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label" data-i18n="dash_demandes">Demandes reçues</div>
+      <div class="kpi-value" id="kpiDemandes">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label" data-i18n="dash_devis">Devis générés</div>
+      <div class="kpi-value" style="color:var(--orange);" id="kpiDevis">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label" data-i18n="dash_precision">Précision recommandation</div>
+      <div class="kpi-value" style="color:var(--green);" id="kpiPrecision">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label" data-i18n="dash_latence">Temps de réponse moyen</div>
+      <div class="kpi-value" style="color:var(--blue);" id="kpiLatence">—</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--navy);" data-i18n="dash_by_day">Demandes par jour</h3>
+      <div id="dayBarsChart" style="display:flex;align-items:flex-end;gap:14px;height:210px;padding-top:16px;"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--navy);" data-i18n="dash_by_type">Répartition par type</h3>
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:12px;">
+        <div id="donutChart"></div>
+        <div id="donutLegend" style="font-size:0.88rem;line-height:1.9;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:22px;">
+    <h3 style="margin-top:0;color:var(--navy);" data-i18n="dash_top_prod">Top produits demandés</h3>
+    <div id="topProductsChart"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:22px;">
+    <h3 style="margin-top:0;color:var(--navy);" data-i18n="dash_matplotlib">Vue analytique générée côté serveur (Matplotlib + Pandas)</h3>
+    <img src="/api/charts/overview.png" alt="Graphique analytique Matplotlib" style="width:100%;max-width:960px;border-radius:10px;display:block;margin:0 auto;">
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--navy);">Utilisateurs enregistrés (Admin &amp; Clients)</h3>
+    <div style="overflow-x:auto;">
+      <table class="devis-table">
+        <thead>
+          <tr>
+            <th>Nom / Entreprise</th>
+            <th>Email</th>
+            <th>Rôle</th>
+            <th>Ville</th>
+            <th>Type</th>
+            <th>Devis demandés</th>
+          </tr>
+        </thead>
+        <tbody id="usersRows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const TYPE_COLORS = ["#1D63DC", "#189457", "#F5820D", "#6D5BD0", "#0EA5E9"];
+
+async function loadDashboard() {
+  const res = await fetch("/api/dashboard");
+  const data = await res.json();
+
+  document.getElementById("kpiDemandes").textContent = data.kpis.demandes_recues.toLocaleString("fr-FR");
+  document.getElementById("kpiDevis").textContent = data.kpis.devis_generes.toLocaleString("fr-FR");
+  document.getElementById("kpiPrecision").textContent = `${data.kpis.precision_recommandation} %`;
+  document.getElementById("kpiLatence").textContent = `${data.kpis.temps_reponse_moyen_s} s`;
+
+  // Barres par jour
+  const maxDay = Math.max(1, ...data.demandes_par_jour.map(d => d.count));
+  document.getElementById("dayBarsChart").innerHTML = data.demandes_par_jour.map(d => {
+    const h = Math.max(18, Math.round((d.count / maxDay) * 165));
+    return `
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <span style="font-size:0.78rem;color:var(--muted);font-weight:600;">${d.count}</span>
+        <div style="width:100%;max-width:56px;height:${h}px;background:#1D63DC;border-radius:7px 7px 2px 2px;"></div>
+        <span style="font-size:0.84rem;color:var(--muted);">${d.jour}</span>
+      </div>
+    `;
+  }).join("");
+
+  // Donut SVG
+  const radius = 58;
+  const circum = 2 * Math.PI * radius;
+  let offset = 0;
+  const segments = data.repartition_type.map((item, idx) => {
+    const dash = (item.pct / 100) * circum;
+    const color = TYPE_COLORS[idx % TYPE_COLORS.length];
+    const seg = `<circle r="${radius}" cx="80" cy="80" fill="transparent" stroke="${color}" stroke-width="32" stroke-dasharray="${dash} ${circum}" stroke-dashoffset="-${offset}" transform="rotate(-90 80 80)" />`;
+    offset += dash;
+    return seg;
+  }).join("");
+  document.getElementById("donutChart").innerHTML = `<svg width="160" height="160" viewBox="0 0 160 160">${segments}</svg>`;
+  document.getElementById("donutLegend").innerHTML = data.repartition_type.map((item, idx) =>
+    `<div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${TYPE_COLORS[idx % TYPE_COLORS.length]};margin-inline-end:8px;"></span>${item.type} <strong>${item.pct} %</strong></div>`
+  ).join("");
+
+  // Top produits
+  const maxProd = Math.max(1, ...data.top_produits.map(p => p.count));
+  document.getElementById("topProductsChart").innerHTML = data.top_produits.map(p => {
+    const w = Math.round((p.count / maxProd) * 100);
+    return `
+      <div style="display:grid;grid-template-columns:220px 1fr 60px;align-items:center;gap:14px;margin-bottom:12px;">
+        <span style="font-size:0.9rem;font-weight:600;color:var(--navy);">${p.label}</span>
+        <div style="background:#eef2f7;border-radius:999px;height:14px;overflow:hidden;">
+          <div style="width:${w}%;height:100%;background:var(--orange);border-radius:999px;"></div>
+        </div>
+        <strong style="text-align:end;color:var(--navy);">${p.count}</strong>
+      </div>
+    `;
+  }).join("");
+
+  // Utilisateurs enregistrés (Admin Amine uniquement)
+  const users = data.utilisateurs || [];
+  document.getElementById("usersRows").innerHTML = users.map(u => `
+    <tr>
+      <td><strong>${u.nom_complet}</strong></td>
+      <td>${u.email}</td>
+      <td><span class="badge ${u.role === 'admin' ? 'badge-green' : ''}">${u.role.toUpperCase()}</span></td>
+      <td>${u.ville || '—'}</td>
+      <td>${u.type_client || '—'}</td>
+      <td><strong>${u.nb_devis}</strong></td>
+    </tr>
+  `).join("");
+}
+
+loadDashboard();
+</script>
+{% endblock %}

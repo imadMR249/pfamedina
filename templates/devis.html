@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+{% block title %}AIRPRO MAROC — Devis PDF{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="two-col">
+    <section class="card">
+      <h2 style="margin-top:0;color:var(--navy);" data-i18n="devis_builder_title">Configurer le devis</h2>
+      <form id="devisForm">
+        <div class="form-field">
+          <label for="compSelect">Compresseur</label>
+          <select id="compSelect" class="form-control"></select>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="clientType">Type client</label>
+            <select id="clientType" class="form-control">
+              <option value="Entreprise" {% if not current_user or current_user.type_client != 'Particulier' %}selected{% endif %}>Entreprise</option>
+              <option value="Particulier" {% if current_user and current_user.type_client == 'Particulier' %}selected{% endif %}>Particulier</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="qtyInput">Quantité</label>
+            <input type="number" id="qtyInput" class="form-control" value="1" min="1" max="50">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="clientName">Nom / Raison sociale</label>
+          <input type="text" id="clientName" class="form-control" value="{{ (current_user.nom_entreprise or current_user.nom_complet) if current_user else 'Garage Atlas SARL' }}" required>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field" id="iceFieldGroup">
+            <label for="clientIce">ICE (Entreprise)</label>
+            <input type="text" id="clientIce" class="form-control" value="{{ current_user.ice if current_user and current_user.ice else '' }}">
+          </div>
+          <div class="form-field">
+            <label for="clientVille">Ville</label>
+            <input type="text" id="clientVille" class="form-control" value="{{ current_user.ville if current_user and current_user.ville else 'Casablanca' }}">
+          </div>
+        </div>
+
+        <div class="filter-group" style="margin-top:10px;">
+          <div class="filter-title">Options &amp; Services</div>
+          <label class="check-item"><input type="checkbox" id="optKit" checked> Kit filtre + huile (390 MAD/u) × <input type="number" id="optKitQty" value="2" min="1" max="10" style="width:52px;margin-inline-start:6px;"></label>
+          <label class="check-item"><input type="checkbox" id="optInstall" checked> Installation et mise en service (900 MAD)</label>
+        </div>
+
+        <button type="submit" class="btn btn-orange" style="width:100%;" data-i18n="devis_generate_btn">
+          Enregistrer &amp; Télécharger PDF
+        </button>
+      </form>
+      <div id="devisStatus" style="margin-top:12px;font-size:0.9rem;"></div>
+    </section>
+
+    <section class="devis-sheet">
+      <div class="devis-head">
+        <div>
+          <div class="brand" style="font-size:1.35rem;color:var(--navy);">AIR<span class="pro">PRO</span> MAROC</div>
+          <div style="font-size:0.84rem;color:var(--muted);">Vente · Installation · Maintenance</div>
+        </div>
+        <div style="text-align:end;">
+          <div style="font-weight:800;font-size:1.3rem;color:var(--navy);">DEVIS</div>
+          <div style="font-size:0.84rem;color:var(--muted);" id="prevNum">N° AP-2026-NEW · Aperçu</div>
+        </div>
+      </div>
+
+      <div class="devis-client-box">
+        <div style="font-weight:700;color:var(--navy);" id="prevClientHeader">Client (entreprise)</div>
+        <div id="prevClientName" style="font-size:1rem;">Garage Atlas SARL</div>
+        <div id="prevClientSub" style="font-size:0.85rem;color:var(--muted);">ICE : 001234567890120 · Casablanca</div>
+      </div>
+
+      <table class="devis-table">
+        <thead>
+          <tr>
+            <th>Désignation</th>
+            <th style="text-align:right;">Qté</th>
+            <th style="text-align:right;">PU (MAD)</th>
+            <th style="text-align:right;">Total</th>
+          </tr>
+        </thead>
+        <tbody id="prevRows"></tbody>
+      </table>
+
+      <div class="devis-totals">
+        <div class="devis-tot-row"><span>Total HT</span><strong id="prevHT">0,00</strong></div>
+        <div class="devis-tot-row"><span>TVA 20 %</span><span id="prevTVA">0,00</span></div>
+        <div class="devis-tot-row devis-ttc-pill"><span>Total TTC</span><span id="prevTTC">0,00 MAD</span></div>
+      </div>
+
+      <div style="margin-top:26px;font-size:0.8rem;color:var(--muted);">
+        Devis généré automatiquement (ReportLab) · Validité 30 jours
+      </div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:24px;">
+    <h3 style="margin-top:0;color:var(--navy);">
+      {% if current_user and current_user.role == 'admin' %}
+      Tous les devis récents (Vue Admin)
+      {% else %}
+      Mes devis demandés
+      {% endif %}
+    </h3>
+    <div style="overflow-x:auto;">
+      <table class="devis-table">
+        <thead>
+          <tr>
+            <th>N° Devis</th>
+            <th>Date</th>
+            <th>Client</th>
+            <th>Compresseur</th>
+            <th>Total TTC</th>
+            <th>Statut</th>
+            <th>PDF</th>
+          </tr>
+        </thead>
+        <tbody id="historyRows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const selectedCompId = "{{ selected_compresseur }}";
+let compressorsList = [];
+
+function fmtFr(n) {
+  return Number(n || 0).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+async function initDevisPage() {
+  const res = await fetch("/api/compresseurs?include_pieces=0");
+  const data = await res.json();
+  compressorsList = data.compresseurs;
+
+  const sel = document.getElementById("compSelect");
+  sel.innerHTML = compressorsList.map(c =>
+    `<option value="${c.id_compresseur}" ${c.id_compresseur === selectedCompId ? "selected" : ""}>${c.marque} ${c.modele} (${c.type_compresseur}) — ${formatMad(c.prix_vente_mad)}</option>`
+  ).join("");
+
+  updatePreview();
+  loadRecentDevis();
+}
+
+function getSelectedOptions() {
+  const opts = [];
+  if (document.getElementById("optKit").checked) {
+    opts.push({
+      designation: "Kit filtre + huile",
+      quantite: Number(document.getElementById("optKitQty").value || 1),
+      prix_unitaire_mad: 390.0,
+    });
+  }
+  if (document.getElementById("optInstall").checked) {
+    opts.push({
+      designation: "Installation et mise en service",
+      quantite: 1,
+      prix_unitaire_mad: 900.0,
+    });
+  }
+  return opts;
+}
+
+function updatePreview() {
+  const compId = document.getElementById("compSelect").value;
+  const comp = compressorsList.find(c => c.id_compresseur === compId);
+  if (!comp) return;
+
+  const cType = document.getElementById("clientType").value;
+  document.getElementById("iceFieldGroup").style.display = cType === "Entreprise" ? "block" : "none";
+  document.getElementById("prevClientHeader").textContent = `Client (${cType.toLowerCase()})`;
+  document.getElementById("prevClientName").textContent = document.getElementById("clientName").value || "Client";
+  const ice = document.getElementById("clientIce").value;
+  const ville = document.getElementById("clientVille").value;
+  document.getElementById("prevClientSub").textContent = cType === "Entreprise" && ice ? `ICE : ${ice} · ${ville}` : ville;
+
+  const qty = Math.max(1, Number(document.getElementById("qtyInput").value || 1));
+  const lines = [
+    { designation: `${comp.marque} ${comp.modele} (${comp.type_compresseur})`, quantite: qty, prix_unitaire_mad: comp.prix_vente_mad },
+    ...getSelectedOptions(),
+  ];
+
+  let ht = 0;
+  document.getElementById("prevRows").innerHTML = lines.map(l => {
+    const tot = l.quantite * l.prix_unitaire_mad;
+    ht += tot;
+    return `<tr>
+      <td>${l.designation}</td>
+      <td style="text-align:right;">${l.quantite}</td>
+      <td style="text-align:right;">${fmtFr(l.prix_unitaire_mad)}</td>
+      <td style="text-align:right;"><strong>${fmtFr(tot)}</strong></td>
+    </tr>`;
+  }).join("");
+
+  const tva = ht * 0.20;
+  const ttc = ht + tva;
+  document.getElementById("prevHT").textContent = fmtFr(ht);
+  document.getElementById("prevTVA").textContent = fmtFr(tva);
+  document.getElementById("prevTTC").textContent = `${fmtFr(ttc)} MAD`;
+}
+
+async function loadRecentDevis() {
+  const res = await fetch("/api/devis?limit=10");
+  const data = await res.json();
+  const rows = data.devis || [];
+  if (rows.length === 0) {
+    document.getElementById("historyRows").innerHTML =
+      `<tr><td colspan="7" style="text-align:center;color:var(--muted);">Aucun devis demandé pour votre compte pour le moment.</td></tr>`;
+    return;
+  }
+  document.getElementById("historyRows").innerHTML = rows.map(d => `
+    <tr>
+      <td><strong>${d.numero_devis}</strong></td>
+      <td>${d.date_demande}</td>
+      <td>${d.nom_entreprise} (${d.ville})</td>
+      <td>${d.marque} ${d.modele}</td>
+      <td><strong>${fmtFr(d.total_ttc_mad)} MAD</strong></td>
+      <td><span class="badge">${d.statut_devis}</span></td>
+      <td><a href="/api/devis/${d.id_devis}/pdf" class="btn btn-outline-navy btn-sm">PDF</a></td>
+    </tr>
+  `).join("");
+}
+
+["compSelect", "clientType", "qtyInput", "clientName", "clientIce", "clientVille", "optKit", "optKitQty", "optInstall"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updatePreview);
+  document.getElementById(id).addEventListener("change", updatePreview);
+});
+
+document.getElementById("devisForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const payload = {
+    id_compresseur: document.getElementById("compSelect").value,
+    quantite: Number(document.getElementById("qtyInput").value || 1),
+    type_client: document.getElementById("clientType").value,
+    nom_entreprise: document.getElementById("clientName").value,
+    ice: document.getElementById("clientType").value === "Entreprise" ? document.getElementById("clientIce").value : "",
+    ville: document.getElementById("clientVille").value,
+    options: getSelectedOptions(),
+  };
+
+  const res = await fetch("/api/devis", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const created = await res.json();
+  document.getElementById("prevNum").textContent = `N° ${created.numero_devis}`;
+  document.getElementById("devisStatus").innerHTML =
+    `✅ Devis <strong>${created.numero_devis}</strong> enregistré ! <a href="${created.pdf_url}" style="color:var(--orange);font-weight:700;text-decoration:underline;">Télécharger ${created.pdf_filename}</a>`;
+  loadRecentDevis();
+  window.open(created.pdf_url, "_blank");
+});
+
+initDevisPage();
+</script>
+{% endblock %}

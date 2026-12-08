@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}AIRPRO MAROC — Accueil{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-pill" data-i18n="hero_pill">Plateforme intelligente · ML + NLP</span>
+      <h1 class="hero-title">
+        <span data-i18n="hero_title_1">Le compresseur d'air </span><span class="accent" data-i18n="hero_title_accent">adapté à votre besoin</span><span data-i18n="hero_title_2">, recommandé par l'IA</span>
+      </h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">
+        Compresseurs à piston, à vis, fixes ou mobiles et pièces de rechange pour ateliers, garages, usines et chantiers.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('pages.catalogue') }}" class="btn btn-orange" data-i18n="btn_voir_catalogue">Voir le catalogue</a>
+        <a href="{{ url_for('pages.recommandation') }}" class="btn btn-outline-white" data-i18n="btn_obtenir_reco">Obtenir une recommandation</a>
+      </div>
+      <div class="hero-kpis">
+        <div>
+          <div class="hero-kpi-val">{{ rec_metrics.type_test_accuracy }} %</div>
+          <div class="hero-kpi-lbl" data-i18n="kpi_precision_lbl">précision du modèle</div>
+        </div>
+        <div>
+          <div class="hero-kpi-val">&lt; 1 s</div>
+          <div class="hero-kpi-lbl" data-i18n="kpi_latence_lbl">temps de réponse</div>
+        </div>
+        <div>
+          <div class="hero-kpi-val">FR / AR</div>
+          <div class="hero-kpi-lbl" data-i18n="kpi_lang_lbl">interface bilingue</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual-card" id="heroIllustration"></div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="feature-grid">
+    <a href="{{ url_for('pages.catalogue') }}" class="feature-card">
+      <h3 data-i18n="feat_cat_title">Catalogue Filtrable</h3>
+      <p data-i18n="feat_cat_desc">24 compresseurs industriels &amp; pièces détachées avec fiches techniques enrichies.</p>
+    </a>
+    <a href="{{ url_for('pages.recommandation') }}" class="feature-card">
+      <h3 data-i18n="feat_ml_title">Recommandation ML</h3>
+      <p data-i18n="feat_ml_desc">Algorithme Random Forest entraîné sur {{ rec_metrics.n_samples }} profils clients marocains.</p>
+    </a>
+    <a href="{{ url_for('pages.assistant') }}" class="feature-card">
+      <h3 data-i18n="feat_nlp_title">Chatbot NLP Tolérant</h3>
+      <p data-i18n="feat_nlp_desc">TF-IDF + Régression Logistique ({{ chat_metrics.cv_accuracy }} % CV) gérant les fautes de frappe.</p>
+    </a>
+    <a href="{{ url_for('pages.devis') }}" class="feature-card">
+      <h3 data-i18n="feat_pdf_title">Devis PDF Automatique</h3>
+      <p data-i18n="feat_pdf_desc">Calcul HT/TVA 20%/TTC en dirhams et export ReportLab avec ICE entreprise.</p>
+    </a>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.getElementById("heroIllustration").innerHTML = renderCompressorSVG("À piston", "lg");
+</script>
+{% endblock %}

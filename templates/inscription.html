@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}AIRPRO MAROC — Inscription Client{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:620px;margin-top:18px;">
+  <div class="card">
+    <h2 style="margin-top:0;color:var(--navy);" data-i18n="auth_register_title">Créer un compte Client</h2>
+    <p style="font-size:0.9rem;color:var(--muted);margin-top:-6px;">
+      Enregistrez vos coordonnées pour demander des devis personnalisés et télécharger vos propres devis PDF.
+    </p>
+
+    <div id="regError" style="display:none;background:#fee2e2;color:#991b1b;padding:10px 14px;border-radius:10px;font-size:0.88rem;margin-bottom:14px;"></div>
+
+    <form id="registerForm">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="regNom">Nom complet / Entreprise</label>
+          <input type="text" id="regNom" class="form-control" placeholder="Ex: Atelier Souss SARL" required>
+        </div>
+        <div class="form-field">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="contact@atelier.ma" required>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="regType">Type de client</label>
+          <select id="regType" class="form-control" onchange="document.getElementById('regIceGroup').style.display = this.value === 'Particulier' ? 'none' : 'block'">
+            <option value="Entreprise">Entreprise</option>
+            <option value="Professionnel">Professionnel</option>
+            <option value="Particulier">Particulier</option>
+          </select>
+        </div>
+        <div class="form-field" id="regIceGroup">
+          <label for="regIce">ICE (15 chiffres)</label>
+          <input type="text" id="regIce" class="form-control" placeholder="001234567890123">
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="regVille">Ville</label>
+          <input type="text" id="regVille" class="form-control" value="Casablanca">
+        </div>
+        <div class="form-field">
+          <label for="regTel">Téléphone</label>
+          <input type="text" id="regTel" class="form-control" placeholder="+212 6...">
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="regSecteur">Secteur d'activité</label>
+          <select id="regSecteur" class="form-control">
+            <option value="Atelier mécanique">Atelier mécanique</option>
+            <option value="Garage automobile">Garage automobile</option>
+            <option value="Carrosserie">Carrosserie</option>
+            <option value="Menuiserie">Menuiserie</option>
+            <option value="BTP">BTP</option>
+            <option value="Industrie manufacturière">Industrie manufacturière</option>
+            <option value="Industrie agroalimentaire">Industrie agroalimentaire</option>
+            <option value="Pharmaceutique">Pharmaceutique</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="regPassword">Mot de passe (min. 6 caractères)</label>
+          <input type="password" id="regPassword" class="form-control" minlength="6" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-orange" style="width:100%;margin-top:6px;" data-i18n="nav_register">Inscription</button>
+    </form>
+
+    <p style="text-align:center;font-size:0.88rem;margin-top:16px;margin-bottom:0;">
+      Déjà inscrit ? <a href="{{ url_for('pages.connexion') }}" style="color:var(--orange);font-weight:700;">Se connecter</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("regError");
+  errEl.style.display = "none";
+
+  const payload = {
+    nom_complet: document.getElementById("regNom").value,
+    email: document.getElementById("regEmail").value,
+    type_client: document.getElementById("regType").value,
+    ice: document.getElementById("regIce").value,
+    ville: document.getElementById("regVille").value,
+    telephone: document.getElementById("regTel").value,
+    secteur_activite: document.getElementById("regSecteur").value,
+    password: document.getElementById("regPassword").value,
+  };
+
+  const res = await fetch("/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    errEl.textContent = data.error || "Erreur lors de l'inscription.";
+    errEl.style.display = "block";
+    return;
+  }
+  window.location.href = data.redirect || "/devis";
+});
+</script>
+{% endblock %}
